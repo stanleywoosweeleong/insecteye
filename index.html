@@ -4,6 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e1119">
+<meta name="description" content="昆虫怎样看光和颜色，以及怎样选诱虫灯和黄板蓝板。How insects see light and colour, and which trap lamp or sticky card to pick. 中文, English and Malay. Works offline. By Woo Brothers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stanleywoosweeleong.github.io/insecteye/">
+<meta property="og:site_name" content="InsectEye">
+<meta property="og:title" content="虫眼光谱 InsectEye">
+<meta property="og:description" content="看懂昆虫怎样看光和颜色，选对诱虫灯和黄板蓝板。See light the way insects do. 中文 / English / Malay. Free, and works offline.">
+<meta property="og:image" content="https://stanleywoosweeleong.github.io/insecteye/insecteye-og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <script>
 /* Theme is set before first paint: the saved choice, else the system setting. */
 (function(){
@@ -113,8 +123,8 @@ header{
 .brandrow h1{font-size:1.55rem;letter-spacing:.5px;line-height:1.2;min-width:0}
 header #bSub{margin:3px 0 0;font-size:0.9rem;color:var(--mute);font-weight:500;line-height:1.3}
 .ctrls{display:flex;gap:6px;flex:none;padding-bottom:2px}
-.ctrls #themebtn{display:flex;align-items:center;justify-content:center;padding:6px 11px}
-.ctrls #themebtn svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;
+.ctrls #themebtn,.ctrls #shareBtn{display:flex;align-items:center;justify-content:center;padding:6px 11px}
+.ctrls #themebtn svg,.ctrls #shareBtn svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;
   stroke-linecap:round;stroke-linejoin:round}
 .ctrls #fsbtn{display:flex;align-items:baseline;gap:3px;padding:6px 15px 7px;line-height:1}
 .ctrls #fsbtn .fsref{font-size:.72em;opacity:.5;font-weight:700}
@@ -262,21 +272,53 @@ input[type=range]{width:100%;margin:0;height:32px;accent-color:var(--yel)}
 .ref{font-size:0.88rem;padding:11px 0;border-bottom:1px solid var(--line);color:var(--mute)}
 .ref b{color:var(--bone);font-weight:700}
 .ref a{color:var(--blu);text-decoration:none;border-bottom:1px solid var(--link-line)}
-.sharecard{margin-bottom:14px}
-.sharerow{display:flex;gap:14px;align-items:center}
-.qrbox{flex:none;width:160px;height:160px;background:#fff;border-radius:10px;padding:12px}
-.qrbox img{display:block;width:100%;height:100%;image-rendering:pixelated}
-.sharetxt{min-width:0}
-@media(max-width:359px){ .sharerow{flex-direction:column;align-items:flex-start} }
-/* narrow phones: three header buttons plus the title must share one row */
-@media(max-width:374px){
+/* Phones: four header buttons plus the title share one row. Like the nav, the
+   header is chrome: it sizes to the screen, not to the Aa setting. */
+@media(max-width:619px){
   .brandrow{gap:6px}
-  .brandrow h1{font-size:1.3rem}
-  .ctrls{gap:4px}
-  .ctrls button{padding:7px 11px}
-  .ctrls #fsbtn{padding:6px 10px 7px}
-  .ctrls #themebtn{padding:6px 8px}
+  .brandrow h1{font-size:clamp(20px, 6.6vw, 28px);white-space:nowrap}
+  .ctrls{gap:5px}
+  .ctrls button,.ctrls #themebtn,.ctrls #fsbtn{
+    display:flex;align-items:center;justify-content:center;
+    min-width:44px;height:44px;padding:0 5px;font-size:16px}
+  .ctrls #fsbtn{align-items:baseline;flex-wrap:wrap;align-content:center;padding:0}
 }
+@media(max-width:339px){
+  .brandrow h1{font-size:19px}
+  .ctrls{gap:3px}
+  .ctrls button,.ctrls #themebtn,.ctrls #fsbtn{min-width:40px;padding:0 3px}
+  .ctrls #fsbtn{padding:0}
+}
+/* ---------- share box (Woo Brothers standard) ---------- */
+.sheet{position:fixed;inset:0;z-index:1000;display:flex;overflow-y:auto;overscroll-behavior:contain;
+  padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));
+  background:rgba(5,8,14,.72)}
+.sheet[hidden],.share-actions [hidden]{display:none}
+.sheet-card{position:relative;box-sizing:border-box;width:min(26rem,100%);margin:auto;padding:16px 16px 14px;
+  background:var(--ink2);border:1px solid var(--line);border-radius:18px;text-align:center;line-height:1.45;
+  box-shadow:0 12px 40px var(--shadow)}
+:root[data-theme="light"] .sheet-card{background:#fbfaf5}
+.sheet-card h2{font-size:1.25rem;padding:6px 44px 0;margin:0 0 12px}
+.sheet-x{position:absolute;top:10px;right:10px;width:44px;height:44px;padding:0;border:1px solid var(--line);
+  border-radius:50%;background:var(--ink3);display:flex;align-items:center;justify-content:center}
+.sheet-x svg{width:20px;height:20px}
+.qr-box{box-sizing:border-box;width:min(190px,52vw);margin:0 auto;padding:8px;background:#fff;border-radius:12px;
+  box-shadow:0 0 0 1px var(--line)}
+.qr-box svg{display:block;width:100%;height:auto}
+.sheet-card p{margin:10px 0 0;font-size:1rem;font-weight:500;color:var(--bone)}
+.wb-link{font-weight:700;white-space:nowrap;font-size:min(1rem, calc((100vw - 60px) / 16.5))}
+.sheet-card .share-url{padding:8px 10px;border-radius:10px;background:var(--ink3);font-weight:600;
+  overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+.share-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.btn-wa,.btn-sec{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:6px 10px;
+  border-radius:12px;font-size:1rem;font-weight:700;line-height:1.3;text-align:center;text-decoration:none}
+.btn-wa{grid-column:1/-1;background:#1f7a46;color:#fff}
+.btn-wa svg,.btn-sec svg{width:22px;height:22px;flex:none}
+.btn-sec{border:2px solid var(--mute);background:transparent;color:var(--bone)}
+#install,.btn-sec.wide{grid-column:1/-1}
+.sheet-card .share-status{min-height:1.45em;margin-top:8px;font-weight:600;color:var(--ok-fg)}
+.sheet-card .share-status.err{color:var(--bad-fg)}
+footer .wb-row{margin:0 0 10px;font-size:1rem;font-weight:500;color:var(--bone)}
 .refkind{display:inline-block;font-size:0.78rem;font-weight:700;padding:1px 8px;border-radius:999px;
   border:1px solid var(--line);margin:0 6px 4px 0}
 .rk-paper{color:var(--ok-fg);border-color:var(--ok-line)}
@@ -317,6 +359,7 @@ footer{color:var(--mute);font-size:0.88rem;text-align:center;padding:26px 14px 4
       <button id="fsbtn" aria-label="Text size"><span class="fsref">A</span><span class="fscur">A</span></button>
       <button id="themebtn" aria-label="Theme"></button>
       <button id="langbtn" aria-label="Language">中文</button>
+      <button id="shareBtn" type="button" aria-haspopup="dialog" aria-label="分享"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
     </div>
   </div>
   <p id="bSub">昆虫视觉与趋光实验室</p>
@@ -336,6 +379,25 @@ footer{color:var(--mute);font-size:0.88rem;text-align:center;padding:26px 14px 4
 
 <footer id="foot"></footer>
 
+<!-- share box (Woo Brothers standard): the QR code is drawn here, so it works offline -->
+<div id="shareDlg" class="sheet" role="dialog" aria-modal="true" aria-labelledby="shareTitle" hidden>
+  <div class="sheet-card">
+    <button type="button" class="sheet-x" id="shareClose" aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+    <h2 id="shareTitle">分享这个软件</h2>
+    <div class="qr-box"><svg class="qr" viewBox="0 0 41 41" role="img" aria-label="QR code: https://stanleywoosweeleong.github.io/insecteye/" shape-rendering="crispEdges"><rect width="41" height="41" fill="#fff"/><path d="M4 4h7v1h-7zM13 4h2v1h-2zM18 4h2v1h-2zM22 4h2v1h-2zM26 4h2v1h-2zM30 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM19 5h1v1h-1zM21 5h1v1h-1zM24 5h2v1h-2zM27 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM14 6h3v1h-3zM18 6h2v1h-2zM21 6h1v1h-1zM24 6h1v1h-1zM27 6h1v1h-1zM30 6h1v1h-1zM32 6h3v1h-3zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM14 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM26 7h1v1h-1zM30 7h1v1h-1zM32 7h3v1h-3zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM13 8h4v1h-4zM20 8h1v1h-1zM23 8h1v1h-1zM26 8h2v1h-2zM30 8h1v1h-1zM32 8h3v1h-3zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h2v1h-2zM15 9h1v1h-1zM17 9h2v1h-2zM22 9h1v1h-1zM24 9h3v1h-3zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h7v1h-7zM13 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM21 11h5v1h-5zM27 11h2v1h-2zM4 12h1v1h-1zM7 12h1v1h-1zM9 12h2v1h-2zM12 12h1v1h-1zM17 12h4v1h-4zM23 12h1v1h-1zM25 12h1v1h-1zM27 12h3v1h-3zM31 12h1v1h-1zM4 13h1v1h-1zM7 13h3v1h-3zM12 13h3v1h-3zM16 13h1v1h-1zM18 13h1v1h-1zM20 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM28 13h4v1h-4zM35 13h2v1h-2zM4 14h1v1h-1zM6 14h1v1h-1zM9 14h2v1h-2zM12 14h2v1h-2zM15 14h2v1h-2zM21 14h1v1h-1zM23 14h1v1h-1zM28 14h2v1h-2zM31 14h2v1h-2zM34 14h1v1h-1zM36 14h1v1h-1zM4 15h4v1h-4zM12 15h4v1h-4zM18 15h1v1h-1zM20 15h2v1h-2zM25 15h4v1h-4zM30 15h1v1h-1zM32 15h2v1h-2zM36 15h1v1h-1zM4 16h2v1h-2zM7 16h4v1h-4zM12 16h1v1h-1zM15 16h1v1h-1zM19 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM29 16h2v1h-2zM33 16h1v1h-1zM35 16h2v1h-2zM4 17h1v1h-1zM6 17h2v1h-2zM11 17h1v1h-1zM17 17h1v1h-1zM19 17h2v1h-2zM26 17h1v1h-1zM28 17h1v1h-1zM30 17h1v1h-1zM32 17h2v1h-2zM35 17h2v1h-2zM5 18h7v1h-7zM15 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM26 18h2v1h-2zM29 18h3v1h-3zM33 18h1v1h-1zM35 18h1v1h-1zM4 19h2v1h-2zM7 19h3v1h-3zM11 19h2v1h-2zM14 19h1v1h-1zM17 19h3v1h-3zM21 19h1v1h-1zM23 19h1v1h-1zM25 19h2v1h-2zM30 19h1v1h-1zM32 19h2v1h-2zM35 19h1v1h-1zM4 20h1v1h-1zM7 20h1v1h-1zM9 20h4v1h-4zM15 20h4v1h-4zM21 20h1v1h-1zM23 20h1v1h-1zM25 20h2v1h-2zM28 20h1v1h-1zM30 20h1v1h-1zM32 20h1v1h-1zM35 20h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM9 21h1v1h-1zM12 21h1v1h-1zM14 21h2v1h-2zM18 21h1v1h-1zM25 21h4v1h-4zM31 21h1v1h-1zM33 21h1v1h-1zM4 22h2v1h-2zM8 22h1v1h-1zM10 22h1v1h-1zM12 22h2v1h-2zM18 22h1v1h-1zM22 22h1v1h-1zM29 22h1v1h-1zM34 22h3v1h-3zM6 23h4v1h-4zM12 23h1v1h-1zM14 23h1v1h-1zM16 23h2v1h-2zM21 23h3v1h-3zM25 23h1v1h-1zM27 23h1v1h-1zM30 23h2v1h-2zM5 24h1v1h-1zM7 24h1v1h-1zM9 24h2v1h-2zM12 24h1v1h-1zM14 24h4v1h-4zM20 24h3v1h-3zM25 24h5v1h-5zM36 24h1v1h-1zM5 25h2v1h-2zM8 25h2v1h-2zM11 25h3v1h-3zM16 25h1v1h-1zM19 25h7v1h-7zM28 25h1v1h-1zM30 25h2v1h-2zM34 25h3v1h-3zM4 26h2v1h-2zM7 26h1v1h-1zM9 26h5v1h-5zM15 26h2v1h-2zM19 26h1v1h-1zM24 26h3v1h-3zM29 26h4v1h-4zM36 26h1v1h-1zM5 27h1v1h-1zM7 27h3v1h-3zM12 27h2v1h-2zM16 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM25 27h2v1h-2zM28 27h1v1h-1zM32 27h2v1h-2zM35 27h2v1h-2zM4 28h1v1h-1zM7 28h1v1h-1zM10 28h1v1h-1zM13 28h3v1h-3zM19 28h3v1h-3zM23 28h1v1h-1zM25 28h1v1h-1zM28 28h5v1h-5zM36 28h1v1h-1zM12 29h1v1h-1zM15 29h1v1h-1zM17 29h2v1h-2zM23 29h2v1h-2zM26 29h3v1h-3zM32 29h2v1h-2zM36 29h1v1h-1zM4 30h7v1h-7zM14 30h4v1h-4zM20 30h1v1h-1zM24 30h2v1h-2zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h4v1h-4zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h2v1h-2zM15 31h2v1h-2zM20 31h1v1h-1zM24 31h3v1h-3zM28 31h1v1h-1zM32 31h1v1h-1zM35 31h1v1h-1zM4 32h1v1h-1zM6 32h3v1h-3zM10 32h1v1h-1zM17 32h1v1h-1zM19 32h2v1h-2zM24 32h1v1h-1zM28 32h6v1h-6zM36 32h1v1h-1zM4 33h1v1h-1zM6 33h3v1h-3zM10 33h1v1h-1zM12 33h1v1h-1zM14 33h2v1h-2zM19 33h1v1h-1zM21 33h1v1h-1zM23 33h2v1h-2zM30 33h1v1h-1zM32 33h1v1h-1zM34 33h1v1h-1zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h1v1h-1zM13 34h1v1h-1zM16 34h1v1h-1zM18 34h1v1h-1zM21 34h1v1h-1zM24 34h2v1h-2zM27 34h3v1h-3zM32 34h3v1h-3zM36 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM15 35h1v1h-1zM17 35h6v1h-6zM25 35h1v1h-1zM27 35h2v1h-2zM4 36h7v1h-7zM12 36h2v1h-2zM15 36h2v1h-2zM18 36h1v1h-1zM20 36h1v1h-1zM25 36h1v1h-1zM28 36h3v1h-3zM32 36h2v1h-2zM35 36h1v1h-1z" fill="#000"/></svg></div>
+    <p id="shareHint">用手机相机扫描这个二维码，就能打开软件。</p>
+    <p class="wb-row"><span id="shareApps">更多软件：</span> <a class="wb-link" href="https://woobrothers.my/" target="_blank" rel="noopener" translate="no">Woo Brothers · woobrothers.my</a></p>
+    <p id="shareUrl" class="share-url" tabindex="0" translate="no">https://stanleywoosweeleong<wbr>.github.io/<wbr>insecteye/</p>
+    <div class="share-actions">
+      <a id="shareWa" class="btn-wa" href="https://wa.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M9.2 7.8c-1.4.9-1 3.2 1 5.2s4.3 2.5 5.3 1.1l-1.9-1.5-1.1.7c-.9-.4-1.7-1.2-2.1-2.1l.7-1.1z" fill="currentColor" stroke="none"/></svg><span id="shareWaTxt">用 WhatsApp 分享</span></a>
+      <button type="button" id="shareCopy" class="btn-sec">复制链接</button>
+      <button type="button" id="shareMore" class="btn-sec" hidden>更多…</button>
+      <button type="button" id="install" class="btn-sec" hidden>安装到这部设备</button>
+    </div>
+    <p id="shareStatus" class="share-status" role="status" aria-live="polite"></p>
+  </div>
+</div>
+
 <!-- first-launch language picker (onboarding) -->
 <div id="langPick" role="dialog" aria-modal="true" aria-label="中文 · English · Malay">
   <img src="icon-192.png" alt="InsectEye">
@@ -347,7 +409,7 @@ footer{color:var(--mute);font-size:0.88rem;text-align:center;padding:26px 14px 4
 
 <script>
 "use strict";
-var CACHE_VERSION = 'insecteye-v4.3.3-20261114';
+var CACHE_VERSION = 'insecteye-v4.4.0-20261226';
 var LANG = 'zh';
 var LANGS = ['zh','en','ms'];
 /* Pick the string for the current language. Malay falls back to English
@@ -1672,15 +1734,10 @@ var REFS = [
 
 function renderRefs(){
   var el = document.getElementById('v-refs');
-  var h = '<div class="card sharecard"><h3>'+(L('分享本软件', 'Share this app', 'Kongsi aplikasi ini'))+'</h3>'
-    + '<div class="sharerow"><div class="qrbox" aria-hidden="true">'
-    + '<a href="https://stanleywoosweeleong.github.io/insecteye/" target="_blank" rel="noopener"><img alt="QR" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASgAAAEoAQAAAADDfFG0AAAByklEQVR42u2asW7EMAxDyaL//8uvgyTHTnJAUXRkbogDayIoipLO6BfPlxKVqL9EfUuuExaS6W/WSQSvHS8hFWquI6ZRnJvgteMlS0jICBljgRo1ko93vOqxsLCM8ORi9OtjFLJkQQtY8PrEL5biV2LWm+smeF2sYtHr+ZuQ4LXxa088hDofvd0Er51fFDLApKEQwFyGX3sURgZ5+S/JuAyZHD+xP+Xit5LoMl5a9svx9zd+sbLRRTK3269qSfh1RFn2MKzBEwVbObLgdYti3OoCSAYT//UhCsk1ntAaT7SliN6/+6/S+mq2W77caAWvsx9yZ2OloGl6DcWC12M+gUepjF2THbv7SMdPnPXxKoZXa2RDZaTjJ06/ur1mquphXCdo8Nrxumb2OlDTMq3B6zHP4ejAWfMvSL/9yMdmGKtSrk+FX29+onBrFcOmN0SY6P2zPmJmmmPTpbGnOfH3L/XxkvZugtzr29K14LXl41Ip2onNtnbYFbxO/Zottrl5ikWw4HW4h2Uces/NaTPiJ+79YzPK7bpWb+TeRgavt6ilWwhk27NVC14Hv8Z21Xxi/4dT+sdP/ZCu5WOLWjdFEP169V9RpkT9e9QPtewKFKeJDsIAAAAASUVORK5CYII="></a>'
-    + '</div><div class="sharetxt">'
-    + '<p class="note">'+(L('扫码打开在线版。第一次打开后就能离线使用；在浏览器菜单选「安装」或「加到主屏幕」，它会像普通软件一样出现在桌面上。',
-      'Scan to open the online copy. After the first load it works offline; choose Install or Add to Home Screen in the browser menu and it sits on the home screen like any other app.',
-      'Imbas untuk membuka salinan dalam talian. Selepas pemuatan pertama, ia berfungsi di luar talian; pilih Pasang atau Tambah ke Skrin Utama dalam menu pelayar dan ia akan berada di skrin utama seperti aplikasi lain.'))+'</p>'
-    + '<p class="note sub" style="word-break:break-all">stanleywoosweeleong.github.io/insecteye/</p>'
-    + '</div></div></div>'
+  var h = '<div class="card"><h3>'+(L('装到手机上', 'Keep it on your phone', 'Simpan di telefon anda'))+'</h3>'
+    + '<p class="note">'+(L('第一次打开后就能离线使用；在浏览器菜单选「安装」或「加到主屏幕」，它会像普通软件一样出现在桌面上。',
+      'After the first load it works offline; choose Install or Add to Home Screen in the browser menu and it sits on the home screen like any other app.',
+      'Selepas pemuatan pertama, ia berfungsi di luar talian; pilih Pasang atau Tambah ke Skrin Utama dalam menu pelayar dan ia akan berada di skrin utama seperti aplikasi lain.'))+'</p></div>'
     + '<p class="lede">'+(L('本软件里的每一条内容都能追到下面某一项，追不到的没有写进来。<b>蓝色的条目可以点开原文</b>；其余的没有稳定链接，只能按标题检索。另外注意：下面既有同行评审的论文，也有推广机构的实务指引——后者通常不标年份，可靠性也不同，正文里的证据等级已经区分过。',
       'Every line in this app traces to one of the entries below; what could not be traced was left out. <b>Entries in blue open the source</b>; the rest have no stable link and must be searched by title. Note also that the list mixes peer-reviewed papers with extension practice guidance — the latter often carries no year and is not the same kind of evidence, which is what the tiers in the body text distinguish.',
       'Setiap baris dalam aplikasi ini boleh dikesan kepada salah satu entri di bawah; apa yang tidak dapat dikesan telah ditinggalkan. <b>Entri berwarna biru membuka sumbernya</b>; selebihnya tiada pautan stabil dan perlu dicari menggunakan tajuk. Perhatikan juga bahawa senarai ini mencampurkan kertas kajian yang disemak rakan sebaya dengan panduan amalan pengembangan — yang kedua selalunya tiada tahun dan bukan jenis bukti yang sama, dan inilah yang dibezakan oleh peringkat bukti dalam teks utama.'))+'</p><div class="card">';
@@ -1766,7 +1823,8 @@ function renderAll(){
   document.title = document.getElementById('bTitle').textContent+' · '+document.getElementById('bSub').textContent;
   applyFs();
   applyTheme(isLight() ? 'light' : 'dark');
-  document.getElementById('foot').innerHTML = (L('这里的数字是起点，按你园里的捕获量调整。<br>'+CACHE_VERSION,
+  renderShare();
+  document.getElementById('foot').innerHTML = '<p class="wb-row">'+T_SHARE.apps[LANG]+' <a class="wb-link" href="https://woobrothers.my/" target="_blank" rel="noopener" translate="no">Woo Brothers · woobrothers.my</a></p>' + (L('这里的数字是起点，按你园里的捕获量调整。<br>'+CACHE_VERSION,
       'The figures here are starting points — adjust them to what your own catch shows.<br>'+CACHE_VERSION,
       'Angka di sini hanyalah titik permulaan — laraskan mengikut hasil tangkapan di kebun anda sendiri.<br>'+CACHE_VERSION));
   renderNav();
@@ -1774,6 +1832,87 @@ function renderAll(){
   renderDurian(); renderVeg(); renderRefs();
   restoreScrollAnchor(anchor);
 }
+
+/* ---------- share box (Woo Brothers standard) ---------- */
+var APP_URL = 'https://stanleywoosweeleong.github.io/insecteye/';
+var T_SHARE = {
+  btn:{zh:'分享', en:'Share', ms:'Kongsi'},
+  close:{zh:'关闭', en:'Close', ms:'Tutup'},
+  title:{zh:'分享这个软件', en:'Share this app', ms:'Kongsi aplikasi ini'},
+  hint:{zh:'用手机相机扫描这个二维码，就能打开软件。', en:'Scan this code with a phone camera to open the app.', ms:'Imbas kod ini dengan kamera telefon untuk membuka aplikasi.'},
+  apps:{zh:'更多软件：', en:'More apps:', ms:'Aplikasi lain:'},
+  wa:{zh:'用 WhatsApp 分享', en:'Share on WhatsApp', ms:'Kongsi di WhatsApp'},
+  copy:{zh:'复制链接', en:'Copy link', ms:'Salin pautan'},
+  more:{zh:'更多…', en:'More…', ms:'Lagi…'},
+  install:{zh:'安装到这部设备', en:'Install on this device', ms:'Pasang pada peranti ini'},
+  copied:{zh:'链接已复制。', en:'Link copied.', ms:'Pautan disalin.'},
+  copyFail:{zh:'无法自动复制。链接已选中，请直接复制。', en:"Couldn't copy automatically. The link is selected; copy it from there.", ms:'Tidak dapat menyalin secara automatik. Pautan sudah dipilih; salin dari situ.'},
+  msg:{zh:'虫眼光谱：看懂昆虫怎样看光和颜色，帮你选对诱虫灯和黄板蓝板。免费，可离线使用。',
+    en:'InsectEye: see light and colour the way insects do, and pick the right trap lamp or sticky card. Free, works offline.',
+    ms:'InsectEye: lihat cahaya dan warna seperti serangga melihatnya, dan pilih lampu perangkap atau papan melekit yang sesuai. Percuma, boleh digunakan di luar talian.'}
+};
+var shareDlg = document.getElementById('shareDlg'), installPrompt = null;
+function shareSay(msg, err){
+  var el = document.getElementById('shareStatus');
+  el.classList.toggle('err', !!err);
+  el.textContent = msg;
+}
+function renderShare(){
+  var set = {shareTitle:'title', shareHint:'hint', shareApps:'apps', shareWaTxt:'wa', shareCopy:'copy', shareMore:'more', install:'install'};
+  for(var id in set) document.getElementById(id).textContent = t(T_SHARE[set[id]]);
+  document.getElementById('shareBtn').setAttribute('aria-label', t(T_SHARE.btn));
+  document.getElementById('shareClose').setAttribute('aria-label', t(T_SHARE.close));
+  document.getElementById('shareWa').href = 'https://wa.me/?text=' + encodeURIComponent(t(T_SHARE.msg) + ' ' + APP_URL);
+}
+/* Offer installation only when the browser says it is available. */
+function isInstalled(){
+  return !!(window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+}
+function showInstall(){ document.getElementById('install').hidden = !installPrompt || isInstalled(); }
+/* Everything behind the box is inert, so Tab and screen readers stay inside it. */
+function setShareOpen(open){
+  if(open){
+    var native = false;
+    try{ native = !!navigator.share && window.top === window; }catch(e){}
+    document.getElementById('shareMore').hidden = !native;
+    document.getElementById('shareCopy').classList.toggle('wide', !native);
+    showInstall();
+    shareSay('');
+  }
+  ['header','main','footer'].forEach(function(sel){
+    var n = document.querySelector(sel);
+    if(open) n.setAttribute('inert',''); else n.removeAttribute('inert');
+  });
+  shareDlg.hidden = !open;
+  if(open){ shareDlg.scrollTop = 0; document.getElementById('shareClose').focus({preventScroll:true}); }
+  else document.getElementById('shareBtn').focus({preventScroll:true});
+}
+document.getElementById('shareBtn').addEventListener('click', function(){ setShareOpen(true); });
+document.getElementById('shareClose').addEventListener('click', function(){ setShareOpen(false); });
+shareDlg.addEventListener('click', function(e){ if(e.target === shareDlg) setShareOpen(false); });
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !shareDlg.hidden) setShareOpen(false); });
+document.getElementById('shareCopy').addEventListener('click', function(){
+  function ok(){ shareSay(t(T_SHARE.copied)); }
+  function fallback(){
+    var el = document.getElementById('shareUrl'), r = document.createRange(), sel = window.getSelection(), done = false;
+    r.selectNodeContents(el); sel.removeAllRanges(); sel.addRange(r);
+    try{ done = document.execCommand('copy'); }catch(e){}
+    if(done) ok(); else shareSay(t(T_SHARE.copyFail), true);
+  }
+  try{ navigator.clipboard.writeText(APP_URL).then(ok, fallback); }catch(e){ fallback(); }
+});
+document.getElementById('shareMore').addEventListener('click', function(){
+  navigator.share({title: document.title, text: t(T_SHARE.msg), url: APP_URL}).catch(function(){});
+});
+window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); installPrompt = e; showInstall(); });
+window.addEventListener('appinstalled', function(){ installPrompt = null; showInstall(); });
+document.getElementById('install').addEventListener('click', function(){
+  var p = installPrompt;
+  if(!p) return;
+  installPrompt = null;
+  showInstall();
+  try{ var r = p.prompt(); if(r && r.catch) r.catch(function(){}); }catch(e){}
+});
 
 document.getElementById('fsbtn').addEventListener('click', function(){
   FS = FS_STEPS[(FS_STEPS.indexOf(FS)+1) % FS_STEPS.length];
