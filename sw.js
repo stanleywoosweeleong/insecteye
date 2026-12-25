@@ -44,6 +44,18 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  /* Only the app's own address is answered with (and refreshes) the saved app.
+     Opening another file here, such as the link-preview picture, goes to the
+     network: saving it under './' would replace the app with that file. */
+  var home = new URL('./', self.location.href).pathname;
+  var isApp = url.pathname === home || url.pathname === home + 'index.html';
+  if (req.mode === 'navigate' && !isApp) {
+    e.respondWith(fetch(req).catch(function () {
+      return caches.open(CACHE).then(function (c) { return c.match('./'); });
+    }));
+    return;
+  }
+
   var key = (req.mode === 'navigate') ? './' : req;
   /* The refresh is one promise covering fetch AND cache write, and the event
      is kept alive until it settles — otherwise, when a cached copy answers
